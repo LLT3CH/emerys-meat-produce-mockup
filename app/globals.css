@@ -187,33 +187,47 @@ h2 { margin: 0; font-size: clamp(46px, 5vw, 76px); line-height: .98; }
 }
 .product-card {
   position: relative;
-  min-height: 340px;
+  min-height: 390px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
   color: white;
-  background: var(--navy);
+  isolation: isolate;
+  background-image: url("/product-categories.png");
+  background-size: 500% 100%;
+  background-repeat: no-repeat;
 }
-.product-card::before, .product-card::after {
+.product-card::before {
   content: "";
   position: absolute;
-  border-radius: 50%;
-  opacity: .25;
-  transition: transform .35s ease;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 25, 39, .2) 0%, rgba(5, 25, 39, .12) 36%, rgba(5, 25, 39, .94) 100%);
+  transition: background .3s ease;
 }
-.product-card::before { width: 240px; height: 240px; top: 38px; right: -90px; border: 38px solid white; }
-.product-card::after { width: 90px; height: 90px; top: 112px; left: 32px; background: var(--red); }
-.product-card:nth-child(even) { background: var(--navy-deep); }
-.product-card.pork::after, .product-card.produce::after { background: #d89569; }
-.product-card.seafood::after { background: #86b9c5; }
-.product-card.chicken::after { background: #d8b568; }
-.product-card:hover::before { transform: scale(1.08) rotate(8deg); }
-.card-number { position: relative; z-index: 1; font-size: 12px; letter-spacing: .14em; opacity: .7; }
+.product-card:hover::before {
+  background: linear-gradient(180deg, rgba(5, 25, 39, .08) 0%, rgba(5, 25, 39, .08) 36%, rgba(5, 25, 39, .9) 100%);
+}
+.product-card.beef { background-position: 0% center; }
+.product-card.chicken { background-position: 25% center; }
+.product-card.pork { background-position: 50% center; }
+.product-card.seafood { background-position: 75% center; }
+.product-card.produce { background-position: 100% center; }
+.card-number {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  padding: 6px 8px;
+  background: rgba(5, 25, 39, .56);
+  backdrop-filter: blur(4px);
+  font-size: 12px;
+  letter-spacing: .14em;
+}
 .product-card div { position: relative; z-index: 1; }
-.product-card h3 { margin: 0 0 10px; font-family: var(--font-display), Georgia, serif; font-size: 28px; line-height: 1.05; }
-.product-card p { margin: 0; color: rgba(255,255,255,.66); font-size: 13px; }
+.product-card h3 { margin: 0 0 10px; font-family: var(--font-display), Georgia, serif; font-size: 28px; line-height: 1.05; text-shadow: 0 2px 18px rgba(0,0,0,.28); }
+.product-card p { margin: 0; color: rgba(255,255,255,.82); font-size: 13px; }
 
 .story {
   display: grid;
