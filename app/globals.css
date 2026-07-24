@@ -195,8 +195,8 @@ h2 { margin: 0; font-size: clamp(46px, 5vw, 76px); line-height: .98; }
   overflow: hidden;
   color: white;
   isolation: isolate;
-  background-image: url("/product-categories.png");
-  background-size: 500% 100%;
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
 }
 .product-card::before {
@@ -210,11 +210,14 @@ h2 { margin: 0; font-size: clamp(46px, 5vw, 76px); line-height: .98; }
 .product-card:hover::before {
   background: linear-gradient(180deg, rgba(5, 25, 39, .08) 0%, rgba(5, 25, 39, .08) 36%, rgba(5, 25, 39, .9) 100%);
 }
-.product-card.beef { background-position: 0% center; }
-.product-card.chicken { background-position: 25% center; }
-.product-card.pork { background-position: 50% center; }
-.product-card.seafood { background-position: 75% center; }
-.product-card.produce { background-position: 100% center; }
+.product-card.beef { background-image: url("/category-beef.jpg"); }
+.product-card.chicken { background-image: url("/category-chicken.jpg"); }
+.product-card.pork { background-image: url("/category-pork.jpg"); }
+.product-card.seafood { background-image: url("/category-seafood.jpg"); }
+.product-card.produce {
+  background-image: url("/category-farmstand.jpg");
+  background-position: center 58%;
+}
 .card-number {
   position: relative;
   z-index: 1;
